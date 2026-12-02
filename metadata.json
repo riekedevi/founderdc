@@ -1,0 +1,8 @@
+{
+  "name": "Founder Dampingcare Space",
+  "description": "Pusat Kendali Digital Founder untuk manajemen bisnis, regional, tim, operasional, keuangan, kemitraan, dan asisten AI eksekutif Dampingcare.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

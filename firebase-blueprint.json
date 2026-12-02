@@ -1,0 +1,306 @@
+{
+  "entities": {
+    "FounderUser": {
+      "title": "FounderUser",
+      "description": "Root akun Founder Dampingcare Space beserta profil pribadi founder dan metadata keamanan.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["founder", "admin"] },
+        "founderProfile": { "type": "object" },
+        "appPinHash": { "type": "string", "maxLength": 256 },
+        "aiModelPreference": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "BusinessRecord": {
+      "title": "BusinessRecord",
+      "description": "Item manajemen bisnis Dampingcare across 14 subkategori dan evaluasi pengembangan.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subCategory": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "summary": { "type": "string", "maxLength": 4000 },
+        "status": { "type": "string", "enum": ["Aktif", "Draft", "Review", "Selesai"] },
+        "targetDate": { "type": "string", "maxLength": 40 },
+        "pic": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "subCategory", "title", "summary", "status", "createdAt", "updatedAt"]
+    },
+    "RegionalBranch": {
+      "title": "RegionalBranch",
+      "description": "Data operasional tujuh wilayah Dampingcare (Solo, Sukoharjo, Karanganyar, Sragen, Boyolali, Klaten, Jogja).",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "status": { "type": "string", "enum": ["Aktif", "Persiapan", "Riset", "Ditunda"] },
+        "adminRegional": { "type": "string", "maxLength": 120 },
+        "coordinator": { "type": "string", "maxLength": 120 },
+        "teamCount": { "type": "integer" },
+        "femaleCount": { "type": "integer" },
+        "maleCount": { "type": "integer" },
+        "coverage": { "type": "string", "maxLength": 500 },
+        "services": { "type": "string", "maxLength": 500 },
+        "bookingCount": { "type": "integer" },
+        "income": { "type": "number" },
+        "expense": { "type": "number" },
+        "serviceHistory": { "type": "string", "maxLength": 2000 },
+        "challenges": { "type": "string", "maxLength": 2000 },
+        "evaluation": { "type": "string", "maxLength": 2000 },
+        "growthTarget": { "type": "string", "maxLength": 1000 },
+        "founderNotes": { "type": "string", "maxLength": 2000 },
+        "profileDesc": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "name", "status", "bookingCount", "income", "expense", "createdAt", "updatedAt"]
+    },
+    "TeamMember": {
+      "title": "TeamMember",
+      "description": "Database anggota tim internal dan pelaksana Dampingcare.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "nickname": { "type": "string", "maxLength": 80 },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "contact": { "type": "string", "maxLength": 60 },
+        "region": { "type": "string", "maxLength": 100 },
+        "position": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 80 },
+        "membershipType": { "type": "string", "maxLength": 60 },
+        "education": { "type": "string", "maxLength": 160 },
+        "skills": { "type": "string", "maxLength": 400 },
+        "status": { "type": "string", "enum": ["Aktif", "Cuti", "Magang", "Nonaktif"] },
+        "joinDate": { "type": "string", "maxLength": 40 },
+        "availability": { "type": "string", "maxLength": 200 },
+        "activityHistory": { "type": "string", "maxLength": 1500 },
+        "performanceEval": { "type": "string", "maxLength": 1500 },
+        "internalNotes": { "type": "string", "maxLength": 1500 },
+        "jobDesc": { "type": "string", "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "fullName", "category", "region", "status", "createdAt", "updatedAt"]
+    },
+    "OperationalOrder": {
+      "title": "OperationalOrder",
+      "description": "Data pemesanan dan aktivitas operasional layanan Dampingcare.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderCode": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "clientName": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "serviceType": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "region": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "scheduleDate": { "type": "string", "maxLength": 40 },
+        "scheduleTime": { "type": "string", "maxLength": 40 },
+        "assignee": { "type": "string", "maxLength": 150 },
+        "status": { "type": "string", "enum": ["Menunggu", "Terjadwal", "Berjalan", "Selesai", "Dibatalkan"] },
+        "fieldReport": { "type": "string", "maxLength": 2000 },
+        "fieldChallenges": { "type": "string", "maxLength": 1500 },
+        "serviceEvaluation": { "type": "string", "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "orderCode", "clientName", "serviceType", "region", "scheduleDate", "status", "createdAt", "updatedAt"]
+    },
+    "FinancialTransaction": {
+      "title": "FinancialTransaction",
+      "description": "Transaksi keuangan Dampingcare untuk perhitungan pemasukan, pengeluaran, dan laba rugi otomatis.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["Pemasukan", "Pengeluaran"] },
+        "category": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "date": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "amount": { "type": "number" },
+        "region": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "proofRef": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "type", "category", "date", "amount", "createdAt", "updatedAt"]
+    },
+    "ProjectItem": {
+      "title": "ProjectItem",
+      "description": "Proyek strategis dan operasional Dampingcare beserta status Kanban dan tugas.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "category": { "type": "string", "maxLength": 100 },
+        "lead": { "type": "string", "maxLength": 120 },
+        "members": { "type": "string", "maxLength": 500 },
+        "priority": { "type": "string", "enum": ["Tinggi", "Sedang", "Rendah"] },
+        "startDate": { "type": "string", "maxLength": 40 },
+        "deadline": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["Perencanaan", "Belum dimulai", "Sedang berjalan", "Menunggu", "Selesai", "Ditunda"] },
+        "progress": { "type": "integer" },
+        "tasks": { "type": "array" },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "evaluation": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "name", "status", "priority", "progress", "createdAt", "updatedAt"]
+    },
+    "MarketingItem": {
+      "title": "MarketingItem",
+      "description": "Data akun media sosial regional dan rencana konten / kampanye pemasaran.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "kind": { "type": "string", "enum": ["akun", "konten", "kampanye"] },
+        "platform": { "type": "string", "maxLength": 60 },
+        "region": { "type": "string", "maxLength": 100 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "handleOrSchedule": { "type": "string", "maxLength": 150 },
+        "caption": { "type": "string", "maxLength": 3000 },
+        "status": { "type": "string", "maxLength": 80 },
+        "followers": { "type": "integer" },
+        "interactions": { "type": "integer" },
+        "growthPct": { "type": "number" },
+        "evaluation": { "type": "string", "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "kind", "platform", "region", "title", "status", "createdAt", "updatedAt"]
+    },
+    "PartnershipItem": {
+      "title": "PartnershipItem",
+      "description": "Database kemitraan dan kerja sama instansi Dampingcare.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "partnerName": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "partnerType": { "type": "string", "maxLength": 100 },
+        "organization": { "type": "string", "maxLength": 180 },
+        "contactName": { "type": "string", "maxLength": 120 },
+        "contactPhone": { "type": "string", "maxLength": 60 },
+        "region": { "type": "string", "maxLength": 100 },
+        "date": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["Prospek", "Negosiasi", "Aktif", "Evaluasi", "Selesai"] },
+        "coopForm": { "type": "string", "maxLength": 300 },
+        "docRef": { "type": "string", "maxLength": 400 },
+        "commNotes": { "type": "string", "maxLength": 2000 },
+        "history": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "partnerName", "organization", "region", "status", "createdAt", "updatedAt"]
+    },
+    "DocumentRecord": {
+      "title": "DocumentRecord",
+      "description": "Arsip dokumen perusahaan, SOP, legal, keuangan, dan pemasaran.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "fileName": { "type": "string", "maxLength": 200 },
+        "mimeType": { "type": "string", "maxLength": 120 },
+        "sizeLabel": { "type": "string", "maxLength": 40 },
+        "contentPreview": { "type": "string", "maxLength": 650000 },
+        "externalUrl": { "type": "string", "maxLength": 1000 },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "relatedTo": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "title", "category", "createdAt", "updatedAt"]
+    },
+    "WorkspaceItem": {
+      "title": "WorkspaceItem",
+      "description": "Item ruang kerja pribadi founder dan agenda kalender.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "kind": { "type": "string", "enum": ["agenda", "tugas_founder", "catatan", "ide", "refleksi", "rapat", "keputusan", "target", "pengembangan_diri"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "category": { "type": "string", "maxLength": 100 },
+        "date": { "type": "string", "maxLength": 40 },
+        "time": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "maxLength": 60 },
+        "content": { "type": "string", "maxLength": 5000 },
+        "pinned": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "kind", "title", "status", "createdAt", "updatedAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Riwayat aktivitas keamanan dan perubahan data di Founder Dampingcare Space.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "module": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "action": { "type": "string", "minLength": 1, "maxLength": 250 },
+        "detail": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "module", "action", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/FounderUser" },
+      "description": "Profil founder dan pengaturan root milik masing-masing pengguna terautentikasi."
+    },
+    "/users/{userId}/businessRecords/{recordId}": {
+      "schema": { "$ref": "#/entities/BusinessRecord" },
+      "description": "Subkoleksi manajemen bisnis dan evaluasi strategis."
+    },
+    "/users/{userId}/regions/{regionId}": {
+      "schema": { "$ref": "#/entities/RegionalBranch" },
+      "description": "Subkoleksi pengelolaan tujuh wilayah Dampingcare."
+    },
+    "/users/{userId}/teamMembers/{memberId}": {
+      "schema": { "$ref": "#/entities/TeamMember" },
+      "description": "Subkoleksi database tim dan SDM."
+    },
+    "/users/{userId}/operations/{opId}": {
+      "schema": { "$ref": "#/entities/OperationalOrder" },
+      "description": "Subkoleksi pemesanan dan laporan operasional."
+    },
+    "/users/{userId}/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/FinancialTransaction" },
+      "description": "Subkoleksi pencatatan transaksi keuangan."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/ProjectItem" },
+      "description": "Subkoleksi manajemen proyek dan tugas."
+    },
+    "/users/{userId}/marketingItems/{itemId}": {
+      "schema": { "$ref": "#/entities/MarketingItem" },
+      "description": "Subkoleksi akun media sosial dan konten pemasaran."
+    },
+    "/users/{userId}/partnerships/{partnerId}": {
+      "schema": { "$ref": "#/entities/PartnershipItem" },
+      "description": "Subkoleksi database kemitraan dan kerja sama."
+    },
+    "/users/{userId}/documents/{docId}": {
+      "schema": { "$ref": "#/entities/DocumentRecord" },
+      "description": "Subkoleksi pusat dokumen dan SOP."
+    },
+    "/users/{userId}/workspaceItems/{itemId}": {
+      "schema": { "$ref": "#/entities/WorkspaceItem" },
+      "description": "Subkoleksi ruang kerja pribadi founder dan agenda kalender."
+    },
+    "/users/{userId}/activityLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Subkoleksi riwayat aktivitas sistem founder."
+    }
+  }
+}
